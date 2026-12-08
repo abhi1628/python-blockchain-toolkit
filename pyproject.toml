@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blockchain-toolkit"
+version = "0.2.0"
+description = "Readable Python implementations of proof of work, ECDSA wallets, Merkle trees, a mempool, an account-based chain and a toy contract runtime."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Abhishek Singh" }]
+requires-python = ">=3.11"
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Education",
+    "Topic :: Security :: Cryptography",
+]
+
+[project.optional-dependencies]
+api = ["flask>=3.0"]
+dev = ["flask>=3.0", "pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+bctk = "blockchain_toolkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
